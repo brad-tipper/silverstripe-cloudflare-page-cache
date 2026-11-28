@@ -1,6 +1,6 @@
 <?php
 
-namespace BradTipper\RestfulFramework\Cache;
+namespace BradTipper\CloudflarePageCache\Cache;
 
 use Innoweb\CookieConsent\CookieConsent;
 use SilverStripe\Control\Director;

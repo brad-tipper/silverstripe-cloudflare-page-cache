@@ -14,8 +14,8 @@
     },
     "autoload": {
         "psr-4": {
-            "BradTipper\\RestfulFramework\\Cache\\": "src/Cache/",
-            "BradTipper\\RestfulFramework\\Support\\": "src/Support/"
+            "BradTipper\\CloudflarePageCache\\Cache\\": "src/Cache/",
+            "BradTipper\\CloudflarePageCache\\Support\\": "src/Support/"
         }
     },
     "minimum-stability": "dev",

@@ -1,6 +1,6 @@
 <?php
 
-namespace BradTipper\RestfulFramework\Cache;
+namespace BradTipper\CloudflarePageCache\Cache;
 
 use SilverStripe\Core\Flushable;
 

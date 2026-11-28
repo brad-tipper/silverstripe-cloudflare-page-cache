@@ -1,5 +1,5 @@
 ---
-Name: restful-framework-cache
+Name: cloudflare-page-cache
 After:
   - '#requestprocessors'
 ---
@@ -18,42 +18,42 @@ SilverStripe\Core\Injector\Injector:
   SilverStripe\Control\Director:
     properties:
       Middlewares:
-        RestfulFrameworkPageCache: '%$BradTipper\RestfulFramework\Cache\PageCacheMiddleware'
+        CloudflarePageCache: '%$BradTipper\CloudflarePageCache\Cache\PageCacheMiddleware'
 ---
-Name: restful-framework-cache-defaults
+Name: cloudflare-page-cache-defaults
 ---
 # Page cache lifetimes: stored 30 days, browsers 1 hour, Cloudflare 30 days. Any content change or flush busts the stored
 # pages and purges Cloudflare. A project sets its zone id under CloudflarePurge in app/_config/cache.yml.
-BradTipper\RestfulFramework\Cache\PageCacheMiddleware:
+BradTipper\CloudflarePageCache\Cache\PageCacheMiddleware:
   ttl: 2592000
   browser_max_age: 3600
   shared_max_age: 2592000
-BradTipper\RestfulFramework\Support\CloudflarePurge:
+BradTipper\CloudflarePageCache\Support\CloudflarePurge:
   zone_id: ''
 ---
-Name: restful-framework-cache-live
+Name: cloudflare-page-cache-live
 Only:
   environment: live
 ---
-BradTipper\RestfulFramework\Cache\AppCache:
+BradTipper\CloudflarePageCache\Cache\AppCache:
   enabled: true
 ---
-Name: restful-framework-cache-cms
+Name: cloudflare-page-cache-cms
 Only:
   classexists: 'SilverStripe\CMS\Model\SiteTree'
 ---
 # Anything edited in the CMS that shows on the public site busts the page cache.
 SilverStripe\CMS\Model\SiteTree:
   extensions:
-    - BradTipper\RestfulFramework\Cache\BustsSiteCache
+    - BradTipper\CloudflarePageCache\Cache\BustsSiteCache
 SilverStripe\SiteConfig\SiteConfig:
   extensions:
-    - BradTipper\RestfulFramework\Cache\BustsSiteCache
+    - BradTipper\CloudflarePageCache\Cache\BustsSiteCache
 ---
-Name: restful-framework-cache-elemental
+Name: cloudflare-page-cache-elemental
 Only:
   classexists: 'DNADesign\Elemental\Models\BaseElement'
 ---
 DNADesign\Elemental\Models\BaseElement:
   extensions:
-    - BradTipper\RestfulFramework\Cache\BustsSiteCache
+    - BradTipper\CloudflarePageCache\Cache\BustsSiteCache
