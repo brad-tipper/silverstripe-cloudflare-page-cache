@@ -1,8 +1,8 @@
 <?php
 
-namespace BradTipper\RestfulFramework\Cache;
+namespace BradTipper\CloudflarePageCache\Cache;
 
-use BradTipper\RestfulFramework\Support\CloudflarePurge;
+use BradTipper\CloudflarePageCache\Support\CloudflarePurge;
 use Psr\SimpleCache\CacheInterface;
 use SilverStripe\Core\Config\Configurable;
 use SilverStripe\Core\Injector\Injector;

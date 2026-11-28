@@ -17,11 +17,11 @@ composer require bradtipper/silverstripe-cloudflare-page-cache
 ## Configure
 
 ```yaml
-BradTipper\RestfulFramework\Support\CloudflarePurge:
+BradTipper\CloudflarePageCache\Support\CloudflarePurge:
   zone_id: 'your-zone-id'
   api_token: 'token with Cache Purge permission'   # keep out of the repo, live-only config
 
-BradTipper\RestfulFramework\Cache\PageCacheMiddleware:
+BradTipper\CloudflarePageCache\Cache\PageCacheMiddleware:
   public_url: 'https://example.com'                # its host (and www.) is cached
   extra_hosts: []
   ttl: 2592000                                     # stored for 30 days
@@ -29,14 +29,14 @@ BradTipper\RestfulFramework\Cache\PageCacheMiddleware:
   shared_max_age: 2592000                          # Cloudflare holds pages for this long
 ```
 
-To try it outside live: `BradTipper\RestfulFramework\Cache\AppCache: enabled: true`.
+To try it outside live: `BradTipper\CloudflarePageCache\Cache\AppCache: enabled: true`.
 
 Add the cache bust to your own unversioned models that show on the public site:
 
 ```yaml
 App\Model\Testimonial:
   extensions:
-    - BradTipper\RestfulFramework\Cache\BustsSiteCache
+    - BradTipper\CloudflarePageCache\Cache\BustsSiteCache
 ```
 
 Cloudflare needs a cache rule that honours the origin's `Cache-Control` for HTML. The purge sends a single "purge everything" request per PHP request, after the response is out.

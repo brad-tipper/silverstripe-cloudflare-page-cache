@@ -1,6 +1,6 @@
 <?php
 
-namespace BradTipper\RestfulFramework\Support;
+namespace BradTipper\CloudflarePageCache\Support;
 
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Config\Configurable;
