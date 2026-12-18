@@ -1,3 +1,5 @@
+> **Beta:** this repo is considered beta and should not be used in production.
+
 # silverstripe-cloudflare-page-cache
 
 Full-page cache for the public pages of a Silverstripe site, with Cloudflare edge caching and purge.
